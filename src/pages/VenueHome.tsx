@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
-import { useAuth } from '../context/AuthContext'
+import { useAuth } from '../context/useAuth'
 import { shiftsApi } from '../api/client'
 import type { Shift } from '../api/client'
 import './Shifts.css'

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
-import { useAuth } from '../context/AuthContext'
+import { useAuth } from '../context/useAuth'
 import { shiftsApi } from '../api/client'
 import type { Shift } from '../api/client'
 import './Shifts.css'
@@ -18,6 +18,9 @@ export function BartenderHome() {
   }
 
   useEffect(() => {
+    // loadShifts is async; its setState calls run in a microtask after
+    // the initial fetch resolves, not synchronously within this effect.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     loadShifts()
   }, [])
 

@@ -1,18 +1,8 @@
-import { createContext, useContext, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { authApi } from '../api/client'
 import type { AuthUser, LoginRequest, RegisterRequest } from '../api/client'
-
-interface AuthContextValue {
-  user: AuthUser | null
-  token: string | null
-  isLoading: boolean
-  login: (data: LoginRequest) => Promise<void>
-  signup: (data: RegisterRequest) => Promise<void>
-  logout: () => void
-}
-
-const AuthContext = createContext<AuthContextValue | undefined>(undefined)
+import { AuthContext } from './auth-context'
 
 const STORAGE_KEY = 'gig-bartending-auth'
 
@@ -67,12 +57,4 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       {children}
     </AuthContext.Provider>
   )
-}
-
-export function useAuth() {
-  const context = useContext(AuthContext)
-  if (!context) {
-    throw new Error('useAuth must be used within an AuthProvider')
-  }
-  return context
 }
